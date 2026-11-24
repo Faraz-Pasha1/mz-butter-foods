@@ -52,7 +52,7 @@ export const ProductTestSection: React.FC = () => {
           <div className="lg:col-span-5 relative flex flex-col">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-amber-100 flex-1 min-h-[260px] sm:min-h-[360px] lg:min-h-full">
               <Image
-                src="/images/arwa whipping cream.webp"
+                src="/images/arwa whipping cream.jpg"
                 alt="Mz Butter & foods mixed dairy products assortment"
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"

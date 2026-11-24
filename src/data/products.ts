@@ -170,7 +170,7 @@ export const products: Product[] = [
       }
     ],
     landscapeBanner: "/images/arwa cream.webp",
-    portraitFeature: "/images/arwa whipping cream.webp",
+    portraitFeature: "/images/arwa whipping cream.jpg",
     inStock: true,
     featured: true,
   },

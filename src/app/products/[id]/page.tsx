@@ -78,8 +78,8 @@ export default function ProductDetailPage({ params }: PageProps) {
   const currentAverageRating =
     reviewsList.length > 0
       ? (
-          reviewsList.reduce((acc, r) => acc + r.rating, 0) / reviewsList.length
-        ).toFixed(1)
+        reviewsList.reduce((acc, r) => acc + r.rating, 0) / reviewsList.length
+      ).toFixed(1)
       : "0";
 
   const handleReviewSubmit = (e: React.FormEvent) => {
@@ -193,11 +193,10 @@ export default function ProductDetailPage({ params }: PageProps) {
                 <button
                   key={idx}
                   onClick={() => setActiveImageIndex(idx)}
-                  className={`relative w-20 h-20 rounded-xl overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
-                    activeImageIndex === idx
-                      ? "border-amber-600 ring-2 ring-amber-500/30 scale-105"
-                      : "border-amber-200/60 opacity-70 hover:opacity-100"
-                  }`}
+                  className={`relative w-20 h-20 rounded-xl overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${activeImageIndex === idx
+                    ? "border-amber-600 ring-2 ring-amber-500/30 scale-105"
+                    : "border-amber-200/60 opacity-70 hover:opacity-100"
+                    }`}
                 >
                   <Image
                     src={img}
@@ -285,11 +284,10 @@ export default function ProductDetailPage({ params }: PageProps) {
                             });
                             if (matched) setSelectedVariant(matched);
                           }}
-                          className={`py-3 px-4 rounded-xl border text-center font-bold text-sm transition-all cursor-pointer ${
-                            isSelected
-                              ? "border-amber-600 bg-amber-600 text-white shadow-md shadow-amber-600/20"
-                              : "border-amber-200 bg-white hover:bg-amber-50 text-gray-800"
-                          }`}
+                          className={`py-3 px-4 rounded-xl border text-center font-bold text-sm transition-all cursor-pointer ${isSelected
+                            ? "border-amber-600 bg-amber-600 text-white shadow-md shadow-amber-600/20"
+                            : "border-amber-200 bg-white hover:bg-amber-50 text-gray-800"
+                            }`}
                         >
                           {w}
                         </button>
@@ -322,11 +320,10 @@ export default function ProductDetailPage({ params }: PageProps) {
                             });
                             if (matched) setSelectedVariant(matched);
                           }}
-                          className={`py-3 px-4 rounded-xl border text-center font-bold text-sm transition-all cursor-pointer ${
-                            isSelected
-                              ? "border-amber-600 bg-amber-600 text-white shadow-md shadow-amber-600/20"
-                              : "border-amber-200 bg-white hover:bg-amber-50 text-gray-800"
-                          }`}
+                          className={`py-3 px-4 rounded-xl border text-center font-bold text-sm transition-all cursor-pointer ${isSelected
+                            ? "border-amber-600 bg-amber-600 text-white shadow-md shadow-amber-600/20"
+                            : "border-amber-200 bg-white hover:bg-amber-50 text-gray-800"
+                            }`}
                         >
                           {t}
                         </button>
@@ -348,11 +345,10 @@ export default function ProductDetailPage({ params }: PageProps) {
                         key={v.id}
                         type="button"
                         onClick={() => setSelectedVariant(v)}
-                        className={`py-3 px-4 rounded-xl border text-center font-bold text-sm transition-all cursor-pointer ${
-                          isSelected
-                            ? "border-amber-600 bg-amber-600 text-white shadow-md shadow-amber-600/20"
-                            : "border-amber-200 bg-white hover:bg-amber-50 text-gray-800"
-                        }`}
+                        className={`py-3 px-4 rounded-xl border text-center font-bold text-sm transition-all cursor-pointer ${isSelected
+                          ? "border-amber-600 bg-amber-600 text-white shadow-md shadow-amber-600/20"
+                          : "border-amber-200 bg-white hover:bg-amber-50 text-gray-800"
+                          }`}
                       >
                         {v.label}
                       </button>
@@ -437,11 +433,10 @@ export default function ProductDetailPage({ params }: PageProps) {
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id as any)}
-                    className={`flex items-center gap-2 py-4 px-3 sm:px-5 font-bold text-sm sm:text-base border-b-2 transition-all cursor-pointer ${
-                      isActive
-                        ? "border-amber-600 text-amber-700 font-black"
-                        : "border-transparent text-gray-500 hover:text-amber-700 hover:border-amber-300"
-                    }`}
+                    className={`flex items-center gap-2 py-4 px-3 sm:px-5 font-bold text-sm sm:text-base border-b-2 transition-all cursor-pointer ${isActive
+                      ? "border-amber-600 text-amber-700 font-black"
+                      : "border-transparent text-gray-500 hover:text-amber-700 hover:border-amber-300"
+                      }`}
                   >
                     {tab.icon}
                     <span>{tab.label}</span>
@@ -520,7 +515,7 @@ export default function ProductDetailPage({ params }: PageProps) {
         </div>
 
         {/* ================= SECTION D: Big Full Width Landscape Image ================= */}
-        <div className="mt-16">
+        {/* <div className="mt-16">
           <div className="relative w-full h-[320px] sm:h-[450px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-amber-100">
             <Image
               src={product.landscapeBanner}
@@ -543,7 +538,7 @@ export default function ProductDetailPage({ params }: PageProps) {
               </div>
             </div>
           </div>
-        </div>
+        </div> */}
 
         {/* ================= SECTION E: Key Features Image Section (Portrait Full Width Showcase) ================= */}
         <div className="mt-16">
@@ -622,11 +617,10 @@ export default function ProductDetailPage({ params }: PageProps) {
                     {[1, 2, 3, 4, 5].map((s) => (
                       <Star
                         key={s}
-                        className={`w-4 h-4 ${
-                          reviewsList.length > 0 && s <= Math.round(Number(currentAverageRating))
-                            ? "fill-amber-500 text-amber-500"
-                            : "text-gray-200"
-                        }`}
+                        className={`w-4 h-4 ${reviewsList.length > 0 && s <= Math.round(Number(currentAverageRating))
+                          ? "fill-amber-500 text-amber-500"
+                          : "text-gray-200"
+                          }`}
                       />
                     ))}
                   </div>
@@ -671,9 +665,8 @@ export default function ProductDetailPage({ params }: PageProps) {
                         aria-label={`Rate ${star} stars`}
                       >
                         <Star
-                          className={`w-6 h-6 ${
-                            star <= newRating ? "fill-amber-500 text-amber-500" : "text-gray-300"
-                          }`}
+                          className={`w-6 h-6 ${star <= newRating ? "fill-amber-500 text-amber-500" : "text-gray-300"
+                            }`}
                         />
                       </button>
                     ))}
@@ -751,9 +744,8 @@ export default function ProductDetailPage({ params }: PageProps) {
                       {[1, 2, 3, 4, 5].map((s) => (
                         <Star
                           key={s}
-                          className={`w-3.5 h-3.5 ${
-                            s <= rev.rating ? "fill-amber-500 text-amber-500" : "text-gray-200"
-                          }`}
+                          className={`w-3.5 h-3.5 ${s <= rev.rating ? "fill-amber-500 text-amber-500" : "text-gray-200"
+                            }`}
                         />
                       ))}
                     </div>
