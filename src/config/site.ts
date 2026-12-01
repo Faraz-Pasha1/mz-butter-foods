@@ -14,8 +14,8 @@ export const siteConfig = {
   defaultShippingFee: 200,
   announcement: "Free delivery on order above Rs.5000 /=",
   socials: {
-    facebook: "https://www.facebook.com/profile.php?id=61595667909781",
-    instagram: "https://www.instagram.com/mz_foods01/",
+    facebook: "https://www.facebook.com/mzfoodsofficial/",
+    instagram: "https://www.instagram.com/mzfoods_official/",
     whatsapp: "https://wa.me/923319099009",
   },
   navLinks: [

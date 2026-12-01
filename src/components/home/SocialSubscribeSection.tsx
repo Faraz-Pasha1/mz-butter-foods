@@ -69,7 +69,7 @@ export const SocialSubscribeSection: React.FC = () => {
               <div className="relative rounded-lg sm:rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-video bg-blue-50 border border-blue-100">
 
                 <Image
-                  src="/images/Hero1.webp"
+                  src="/images/facebook.jpg"
                   alt="MZ Butter & Foods Facebook community"
                   fill
                   sizes="(max-width: 640px) 50vw, 400px"
@@ -142,7 +142,7 @@ export const SocialSubscribeSection: React.FC = () => {
               <div className="relative rounded-lg sm:rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-video bg-pink-50 border border-pink-100">
 
                 <Image
-                  src="/images/logo.webp"
+                  src="/images/instagram.jpg"
                   alt="MZ Butter & Foods Instagram feed"
                   fill
                   sizes="(max-width: 640px) 50vw, 400px"
