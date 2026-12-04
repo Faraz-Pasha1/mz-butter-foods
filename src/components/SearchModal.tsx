@@ -6,6 +6,8 @@ import Link from "next/link";
 import { products } from "@/data/products";
 import { Product } from "@/types";
 import { Search, X, ArrowRight, Tag } from "lucide-react";
+import { AnimatePresence, m } from "motion/react";
+import { LUXURY_EASE } from "@/components/motion/DairyMotion";
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -46,16 +48,28 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
     setResults(filtered);
   }, [query]);
 
-  if (!isOpen) return null;
-
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-black/60 backdrop-blur-xs animate-fade-in">
-      <div
-        className="fixed inset-0"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-      <div className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-amber-200 overflow-hidden z-10 flex flex-col max-h-[80vh]">
+    <AnimatePresence>
+      {isOpen && (
+        <m.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22, ease: LUXURY_EASE }}
+          className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-black/60 backdrop-blur-xs"
+        >
+          <div
+            className="fixed inset-0"
+            onClick={onClose}
+            aria-hidden="true"
+          />
+          <m.div
+            initial={{ opacity: 0, y: -14, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.98 }}
+            transition={{ duration: 0.28, ease: LUXURY_EASE }}
+            className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-amber-200 overflow-hidden z-10 flex flex-col max-h-[80vh]"
+          >
         {/* Search Input Bar */}
         <div className="flex items-center gap-3 px-6 py-4 border-b border-amber-100 bg-amber-50/50">
           <Search className="w-6 h-6 text-amber-600 shrink-0" />
@@ -70,18 +84,18 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
           {query && (
             <button
               onClick={() => setQuery("")}
-              className="text-gray-400 hover:text-gray-600 p-1"
+              className="text-gray-400 hover:text-gray-600 p-1 cursor-pointer btn-qty"
               aria-label="Clear search"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5 icon-close-hover" />
             </button>
           )}
           <button
             onClick={onClose}
-            className="p-1.5 rounded-full hover:bg-gray-100 text-gray-500 transition-colors ml-1"
+            className="p-1.5 rounded-full hover:bg-gray-100 text-gray-500 ml-1 cursor-pointer btn-interactive"
             aria-label="Close search modal"
           >
-            <X className="w-6 h-6" />
+            <X className="w-6 h-6 icon-close-hover" />
           </button>
         </div>
 
@@ -96,7 +110,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
                 <button
                   key={tag}
                   onClick={() => setQuery(tag)}
-                  className="px-3 py-1.5 rounded-full text-xs font-medium bg-amber-100/60 text-amber-900 hover:bg-amber-200 transition-colors cursor-pointer flex items-center gap-1.5"
+                  className="px-3 py-1.5 rounded-full text-xs font-medium bg-amber-100/60 text-amber-900 hover:bg-amber-200 cursor-pointer flex items-center gap-1.5 btn-interactive"
                 >
                   <Tag className="w-3 h-3 text-amber-600" />
                   {tag}
@@ -149,13 +163,15 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
                   Rs. {product.price.toLocaleString()}
                 </span>
                 <span className="text-[11px] text-gray-400 flex items-center gap-1 justify-end group-hover:text-amber-600">
-                  View <ArrowRight className="w-3 h-3" />
+                  View <ArrowRight className="w-3 h-3 icon-arrow-right" />
                 </span>
               </div>
             </Link>
           ))}
         </div>
-      </div>
-    </div>
+          </m.div>
+        </m.div>
+      )}
+    </AnimatePresence>
   );
 };

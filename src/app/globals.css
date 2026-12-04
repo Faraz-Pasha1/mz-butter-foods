@@ -24,6 +24,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-dm-sans), "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 
@@ -58,12 +59,69 @@ h1, h2, h3, h4, h5, h6, .font-heading, .font-serif {
   50% { box-shadow: 0 0 25px rgba(217, 119, 6, 0.45); }
 }
 
+@keyframes kenBurnsSlow {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.065) translate3d(0, -0.5%, 0); }
+}
+
+@keyframes shrink {
+  from { width: 100%; }
+  to { width: 0%; }
+}
+
+@keyframes partnerMarquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
 .animate-fade-in {
-  animation: fadeIn 0.3s ease-out forwards;
+  animation: fadeIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-pulse-glow {
   animation: pulseGlow 3s infinite ease-in-out;
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 9.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+  will-change: transform;
+}
+
+.animate-partner-marquee {
+  display: flex;
+  width: max-content;
+  animation: partnerMarquee 36s linear infinite;
+  will-change: transform;
+}
+
+.partner-marquee-wrapper:hover .animate-partner-marquee,
+.partner-marquee-wrapper:focus-within .animate-partner-marquee {
+  animation-play-state: paused;
+}
+
+/* Luxury editorial underline grow */
+.luxury-underline {
+  position: relative;
+}
+
+.luxury-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.luxury-underline:hover::after,
+.luxury-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
 }
 
 /* Continuous Uniform 3D Flip Logo Animation */
@@ -84,5 +142,207 @@ h1, h2, h3, h4, h5, h6, .font-heading, .font-serif {
 
 .logo-3d-flip:hover {
   animation-play-state: paused;
+}
+
+/* =========================================================
+   Subtle Button, Interactive Icon & Quantity Animations
+   Pure CSS transforms & transitions (200–250ms)
+   ========================================================= */
+
+@keyframes cartBounce {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-4px) scale(1.14); }
+  70% { transform: translateY(1px) scale(0.96); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes heartPulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.22); }
+  75% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+@keyframes qtyPop {
+  0% { opacity: 0.65; transform: translateY(2px) scale(0.9); }
+  60% { opacity: 1; transform: translateY(-1px) scale(1.08); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes btnClickFlash {
+  0% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.45); }
+  100% { box-shadow: 0 0 0 8px rgba(217, 119, 6, 0); }
+}
+
+.btn-interactive {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease,
+    opacity 220ms ease;
+}
+
+.btn-interactive:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px -4px rgba(41, 21, 11, 0.16);
+}
+
+.btn-interactive:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+.btn-clicked {
+  animation: btnClickFlash 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-qty {
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.btn-qty:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-qty:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.qty-value-pop {
+  display: inline-block;
+  animation: qtyPop 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.icon-cart-bounce {
+  animation: cartBounce 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.icon-heart-pulse {
+  animation: heartPulse 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.icon-search-hover {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .icon-search-hover,
+button:hover .icon-search-hover {
+  transform: scale(1.12);
+}
+
+.icon-arrow-right {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .icon-arrow-right,
+a:hover .icon-arrow-right,
+button:hover .icon-arrow-right {
+  transform: translateX(3px);
+}
+
+.icon-arrow-left {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .icon-arrow-left,
+button:hover .icon-arrow-left {
+  transform: translateX(-3px);
+}
+
+.icon-qty-plus {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:hover .icon-qty-plus {
+  transform: rotate(90deg) scale(1.1);
+}
+
+button:active .icon-qty-plus {
+  transform: rotate(90deg) scale(0.92);
+}
+
+.icon-qty-minus {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:hover .icon-qty-minus {
+  transform: scale(1.14);
+}
+
+button:active .icon-qty-minus {
+  transform: scale(0.9);
+}
+
+.icon-close-hover {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:hover .icon-close-hover {
+  transform: rotate(90deg);
+}
+
+.icon-social-hover {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+a:hover .icon-social-hover,
+button:hover .icon-social-hover {
+  transform: scale(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .animate-ken-burns,
+  .animate-partner-marquee,
+  .logo-3d-flip,
+  .animate-pulse-glow,
+  .icon-cart-bounce,
+  .icon-heart-pulse,
+  .qty-value-pop,
+  .btn-clicked {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .luxury-underline::after,
+  .btn-interactive,
+  .btn-qty,
+  .icon-search-hover,
+  .icon-arrow-right,
+  .icon-arrow-left,
+  .icon-qty-plus,
+  .icon-qty-minus,
+  .icon-close-hover,
+  .icon-social-hover {
+    transition: none !important;
+  }
+
+  .btn-interactive:hover:not(:disabled),
+  .btn-interactive:active:not(:disabled),
+  .btn-qty:hover:not(:disabled),
+  .btn-qty:active:not(:disabled),
+  .group:hover .icon-search-hover,
+  button:hover .icon-search-hover,
+  .group:hover .icon-arrow-right,
+  a:hover .icon-arrow-right,
+  button:hover .icon-arrow-right,
+  .group:hover .icon-arrow-left,
+  button:hover .icon-arrow-left,
+  button:hover .icon-qty-plus,
+  button:active .icon-qty-plus,
+  button:hover .icon-qty-minus,
+  button:active .icon-qty-minus,
+  button:hover .icon-close-hover,
+  a:hover .icon-social-hover,
+  button:hover .icon-social-hover {
+    transform: none !important;
+  }
 }
 

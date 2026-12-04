@@ -4,6 +4,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { m, useReducedMotion } from "motion/react";
+import { LUXURY_EASE, useIsMobileOrReducedMotion } from "@/components/motion/DairyMotion";
 import {
   ChevronLeft,
   ChevronRight,
@@ -12,6 +14,8 @@ import {
   Play,
   Pause,
 } from "lucide-react";
+
+const SLIDE_DURATION_MS = 9500;
 
 interface SlideData {
   type: "video" | "image";
@@ -88,10 +92,24 @@ const slides: SlideData[] = [
 
 export const HeroSection: React.FC = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [leavingSlide, setLeavingSlide] = useState<number | null>(null);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
+  const isLightMotion = useIsMobileOrReducedMotion();
+  const prefersReduced = useReducedMotion();
 
   const videoRef = useRef<HTMLVideoElement>(null);
+  const prevSlideRef = useRef(0);
+
+  // Track outgoing slide for 1050ms so Ken Burns scale never snaps during crossfade
+  useEffect(() => {
+    if (prevSlideRef.current === currentSlide) return;
+    const outgoing = prevSlideRef.current;
+    prevSlideRef.current = currentSlide;
+    setLeavingSlide(outgoing);
+    const t = setTimeout(() => setLeavingSlide(null), 1050);
+    return () => clearTimeout(t);
+  }, [currentSlide]);
 
   // AUTOPLAY SLIDER
   useEffect(() => {
@@ -99,10 +117,10 @@ export const HeroSection: React.FC = () => {
 
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 9500);
+    }, SLIDE_DURATION_MS);
 
     return () => clearInterval(timer);
-  }, [isPlaying]);
+  }, [isPlaying, currentSlide]);
 
   // VIDEO PLAYBACK ON SLIDE CHANGE
   useEffect(() => {
@@ -171,6 +189,7 @@ export const HeroSection: React.FC = () => {
       {/* SLIDES CONTAINER */}
       {slides.map((slide, index) => {
         const isActive = index === currentSlide;
+        const isLeaving = index === leavingSlide;
 
         return (
           <div
@@ -228,7 +247,7 @@ export const HeroSection: React.FC = () => {
                       p-2.5 rounded-full
                       bg-black/30 hover:bg-black/50
                       text-white backdrop-blur-md
-                      transition-colors cursor-pointer
+                      cursor-pointer btn-interactive
                     "
                     aria-label={isMuted ? "Unmute video" : "Mute video"}
                   >
@@ -246,7 +265,7 @@ export const HeroSection: React.FC = () => {
                       p-2.5 rounded-full
                       bg-black/30 hover:bg-black/50
                       text-white backdrop-blur-md
-                      transition-colors cursor-pointer
+                      cursor-pointer btn-interactive
                     "
                     aria-label={isPlaying ? "Pause video" : "Play video"}
                   >
@@ -262,9 +281,13 @@ export const HeroSection: React.FC = () => {
             ) : (
 
               /* IMAGE SLIDES */
-              <div className="absolute inset-0 w-full h-full">
+              <div className="absolute inset-0 w-full h-full overflow-hidden">
 
-                <picture className="absolute inset-0 block w-full h-full">
+                <picture
+                  className={`absolute inset-0 block w-full h-full ${
+                    (isActive || isLeaving) && !isLightMotion ? "animate-ken-burns" : ""
+                  }`}
+                >
 
                   {/* MOBILE PORTRAIT IMAGE */}
                   {slide.mobileMediaUrl && (
@@ -293,8 +316,8 @@ export const HeroSection: React.FC = () => {
                 {/* IMAGE OVERLAY */}
                 <div className="
                   absolute inset-0
-                  bg-gradient-to-r
-                  from-black/10
+                  bg-gradient-to-t
+                  from-black/30
                   via-transparent
                   to-transparent
                   pointer-events-none
@@ -307,16 +330,22 @@ export const HeroSection: React.FC = () => {
             <div className="
               absolute inset-0 z-20
               flex flex-col items-center justify-end
-              pb-8 sm:pb-12 lg:pb-16
+              pb-12 sm:pb-14 lg:pb-18
               pointer-events-none
             ">
 
               {/* TITLE */}
-              {slide.title && (
-                <div className="
-                  absolute top-8 sm:top-12
-                  left-0 w-full px-6 text-center
-                ">
+              {slide.title && (isActive || isLeaving) && (
+                <m.div
+                  key={`title-${index}-${isActive ? currentSlide : "out"}`}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 8 }}
+                  transition={{ duration: 0.65, delay: isActive ? 0.1 : 0, ease: LUXURY_EASE }}
+                  className="
+                    absolute top-8 sm:top-12
+                    left-0 w-full px-6 text-center
+                  "
+                >
                   <h1 className="
                     text-2xl sm:text-4xl lg:text-5xl
                     font-black text-white
@@ -325,32 +354,37 @@ export const HeroSection: React.FC = () => {
                   ">
                     {slide.title}
                   </h1>
-                </div>
+                </m.div>
               )}
 
               {/* SHOP BUTTON */}
-              {slide.type === "image" && (
-                <Link
-                  href={slide.buttonLink}
-                  className="
-                    pointer-events-auto
-                    inline-flex items-center justify-center
-                    px-8 py-3.5
-                    rounded-full
-                    bg-transparent
-                    border-2 border-grey
-                    text-grey font-black text-sm
-                    tracking-wide
-                    transition-all duration-300
-                    hover:bg-amber-500
-                    hover:border-amber-500
-                    hover:text-black
-                    hover:scale-105
-                    active:scale-95
-                  "
+              {slide.type === "image" && (isActive || isLeaving) && (
+                <m.div
+                  key={`cta-${index}-${isActive ? currentSlide : "out"}`}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 8 }}
+                  transition={{ duration: 0.6, delay: isActive ? 0.22 : 0, ease: LUXURY_EASE }}
+                  className={isActive ? "pointer-events-auto" : "pointer-events-none"}
                 >
-                  {slide.buttonText}
-                </Link>
+                  <Link
+                    href={slide.buttonLink}
+                    className="
+                      inline-flex items-center justify-center
+                      px-8 py-3.5
+                      rounded-full
+                      bg-black/30 backdrop-blur-md
+                      border border-white/60
+                      text-white font-black text-sm
+                      tracking-wide shadow-lg
+                      hover:bg-amber-500
+                      hover:border-amber-500
+                      hover:text-black
+                      btn-interactive
+                    "
+                  >
+                    {slide.buttonText}
+                  </Link>
+                </m.div>
               )}
 
             </div>
@@ -362,6 +396,7 @@ export const HeroSection: React.FC = () => {
       <button
         onClick={handlePrev}
         className="
+          group
           absolute left-3 sm:left-4
           top-1/2 -translate-y-1/2
           z-30
@@ -370,19 +405,20 @@ export const HeroSection: React.FC = () => {
           bg-black/40 hover:bg-black/70
           text-white backdrop-blur-md
           flex items-center justify-center
-          transition-all cursor-pointer
+          cursor-pointer
           border border-white/20
-          hover:scale-110 active:scale-95
+          btn-interactive
         "
         aria-label="Previous slide"
       >
-        <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+        <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 icon-arrow-left" />
       </button>
 
       {/* NEXT SLIDE BUTTON */}
       <button
         onClick={handleNext}
         className="
+          group
           absolute right-3 sm:right-4
           top-1/2 -translate-y-1/2
           z-30
@@ -391,14 +427,52 @@ export const HeroSection: React.FC = () => {
           bg-black/40 hover:bg-black/70
           text-white backdrop-blur-md
           flex items-center justify-center
-          transition-all cursor-pointer
+          cursor-pointer
           border border-white/20
-          hover:scale-110 active:scale-95
+          btn-interactive
         "
         aria-label="Next slide"
       >
-        <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+        <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 icon-arrow-right" />
       </button>
+
+      {/* ANIMATED SLIDE INDICATORS WITH AUTOPLAY PROGRESS */}
+      <div
+        className="absolute bottom-3.5 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-black/35 backdrop-blur-md px-3.5 py-2 rounded-full border border-white/15"
+        role="tablist"
+        aria-label="Hero slide indicators"
+      >
+        {slides.map((_, idx) => {
+          const isCurrent = idx === currentSlide;
+          return (
+            <button
+              key={idx}
+              type="button"
+              role="tab"
+              aria-selected={isCurrent}
+              aria-label={`Go to slide ${idx + 1}`}
+              onClick={() => setCurrentSlide(idx)}
+              className={`relative h-2 rounded-full overflow-hidden transition-all duration-300 cursor-pointer ${
+                isCurrent ? "w-8 sm:w-10 bg-white/30" : "w-2 bg-white/45 hover:bg-white/80"
+              }`}
+            >
+              {isCurrent && (
+                <m.span
+                  key={`progress-${currentSlide}-${isPlaying ? "play" : "pause"}`}
+                  initial={{ scaleX: prefersReduced ? 1 : 0 }}
+                  animate={{ scaleX: prefersReduced ? 1 : isPlaying ? 1 : 0.35 }}
+                  transition={{
+                    duration: prefersReduced ? 0 : isPlaying ? SLIDE_DURATION_MS / 1000 : 0.25,
+                    ease: "linear",
+                  }}
+                  style={{ originX: 0 }}
+                  className="absolute inset-0 bg-amber-400 rounded-full"
+                />
+              )}
+            </button>
+          );
+        })}
+      </div>
 
     </section>
   );

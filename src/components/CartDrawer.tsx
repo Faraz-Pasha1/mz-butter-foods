@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import { siteConfig } from "@/config/site";
+import { AnimatePresence, m } from "motion/react";
+import { LUXURY_EASE } from "@/components/motion/DairyMotion";
 import {
   X,
   Plus,
@@ -52,8 +54,6 @@ export const CartDrawer: React.FC = () => {
     }
   }, []);
 
-  if (!isCartOpen) return null;
-
   const freeShippingLeft = Math.max(0, siteConfig.freeShippingThreshold - subtotal);
   const freeShippingPercent = Math.min(
     100,
@@ -100,15 +100,27 @@ export const CartDrawer: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden animate-fade-in">
-      {/* Backdrop */}
-      <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
-        onClick={() => setIsCartOpen(false)}
-      />
+    <AnimatePresence>
+      {isCartOpen && (
+        <div className="fixed inset-0 z-50 overflow-hidden">
+          {/* Backdrop */}
+          <m.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25, ease: LUXURY_EASE }}
+            className="absolute inset-0 bg-black/60 backdrop-blur-xs"
+            onClick={() => setIsCartOpen(false)}
+          />
 
-      <div className="fixed inset-y-0 right-0 max-w-full flex pl-6 sm:pl-10">
-        <div className="w-screen max-w-md bg-white shadow-2xl flex flex-col h-full">
+          <div className="fixed inset-y-0 right-0 max-w-full flex pl-6 sm:pl-10">
+            <m.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ duration: 0.35, ease: LUXURY_EASE }}
+              className="w-screen max-w-md bg-white shadow-2xl flex flex-col h-full"
+            >
           {/* Drawer Header */}
           <div className="p-4 sm:p-5 border-b border-amber-100 flex items-center justify-between bg-amber-50/60 shrink-0">
             <div className="flex items-center gap-2">
@@ -122,10 +134,10 @@ export const CartDrawer: React.FC = () => {
             </div>
             <button
               onClick={() => setIsCartOpen(false)}
-              className="p-2 text-gray-500 hover:text-gray-800 rounded-full hover:bg-amber-100/60 transition-colors cursor-pointer"
+              className="p-2 text-gray-500 hover:text-gray-800 rounded-full hover:bg-amber-100/60 cursor-pointer btn-interactive"
               aria-label="Close cart drawer"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5 icon-close-hover" />
             </button>
           </div>
 
@@ -169,10 +181,10 @@ export const CartDrawer: React.FC = () => {
                 <Link
                   href="/products"
                   onClick={() => setIsCartOpen(false)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-md transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-md btn-interactive"
                 >
                   <span>Browse All Products</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 icon-arrow-right" />
                 </Link>
               </div>
             ) : (
@@ -198,7 +210,7 @@ export const CartDrawer: React.FC = () => {
                             </h4>
                             <button
                               onClick={() => removeFromCart(item.cartItemId)}
-                              className="text-gray-400 hover:text-red-500 transition-colors p-1"
+                              className="text-gray-400 hover:text-red-500 p-1 cursor-pointer btn-qty"
                               title="Remove item"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -216,22 +228,25 @@ export const CartDrawer: React.FC = () => {
                               onClick={() =>
                                 updateQuantity(item.cartItemId, item.quantity - 1)
                               }
-                              className="w-5 h-5 flex items-center justify-center text-amber-900 hover:bg-amber-200/60 rounded-full transition-colors cursor-pointer"
+                              className="w-5 h-5 flex items-center justify-center text-amber-900 hover:bg-amber-200/60 rounded-full cursor-pointer btn-qty"
                               aria-label="Decrease quantity"
                             >
-                              <Minus className="w-3 h-3" />
+                              <Minus className="w-3 h-3 icon-qty-minus" />
                             </button>
-                            <span className="w-6 text-center text-xs font-bold text-gray-800 font-mono">
+                            <span
+                              key={item.quantity}
+                              className="w-6 text-center text-xs font-bold text-gray-800 font-mono qty-value-pop"
+                            >
                               {item.quantity}
                             </span>
                             <button
                               onClick={() =>
                                 updateQuantity(item.cartItemId, item.quantity + 1)
                               }
-                              className="w-5 h-5 flex items-center justify-center text-amber-900 hover:bg-amber-200/60 rounded-full transition-colors cursor-pointer"
+                              className="w-5 h-5 flex items-center justify-center text-amber-900 hover:bg-amber-200/60 rounded-full cursor-pointer btn-qty"
                               aria-label="Increase quantity"
                             >
-                              <Plus className="w-3 h-3" />
+                              <Plus className="w-3 h-3 icon-qty-plus" />
                             </button>
                           </div>
 
@@ -370,9 +385,9 @@ export const CartDrawer: React.FC = () => {
               <button
                 type="button"
                 onClick={handleSendWhatsAppOrder}
-                className="w-full py-3.5 px-4 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/30 transition-all cursor-pointer active:scale-98"
+                className="w-full py-3.5 px-4 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/30 cursor-pointer btn-interactive"
               >
-                <Send className="w-4 h-4 fill-white" />
+                <Send className="w-4 h-4 fill-white icon-arrow-right" />
                 <span>Send Order via WhatsApp</span>
               </button>
 
@@ -380,10 +395,10 @@ export const CartDrawer: React.FC = () => {
               <Link
                 href="/cart"
                 onClick={() => setIsCartOpen(false)}
-                className="w-full py-2 px-4 rounded-full bg-white hover:bg-amber-100 text-amber-950 font-bold text-xs flex items-center justify-center gap-1.5 border border-amber-200 transition-colors"
+                className="w-full py-2 px-4 rounded-full bg-white hover:bg-amber-100 text-amber-950 font-bold text-xs flex items-center justify-center gap-1.5 border border-amber-200 btn-interactive"
               >
                 <span>View Full Cart Page</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 icon-arrow-right" />
               </Link>
 
               <div className="flex items-center justify-center gap-1.5 text-[11px] text-gray-500 pt-0.5">
@@ -392,8 +407,10 @@ export const CartDrawer: React.FC = () => {
               </div>
             </div>
           )}
+            </m.div>
+          </div>
         </div>
-      </div>
-    </div>
+      )}
+    </AnimatePresence>
   );
 };

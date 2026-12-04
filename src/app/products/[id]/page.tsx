@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, use } from "react";
+import React, { useState, useEffect, useRef, use } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -50,6 +50,14 @@ export default function ProductDetailPage({ params }: PageProps) {
     product.variants[0] || { id: "def", label: "Standard", price: product.price }
   );
   const [quantity, setQuantity] = useState(0);
+  const [cartBounce, setCartBounce] = useState(false);
+  const bounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (bounceTimerRef.current) clearTimeout(bounceTimerRef.current);
+    };
+  }, []);
 
   // Tab Menu state: About, Benefits, Uses, FAQs
   const [activeTab, setActiveTab] = useState<"about" | "benefits" | "uses" | "faqs">("about");
@@ -119,6 +127,10 @@ export default function ProductDetailPage({ params }: PageProps) {
     if (quantity === 0) {
       setQuantity(1);
     }
+    setCartBounce(false);
+    requestAnimationFrame(() => setCartBounce(true));
+    if (bounceTimerRef.current) clearTimeout(bounceTimerRef.current);
+    bounceTimerRef.current = setTimeout(() => setCartBounce(false), 480);
   };
 
   // 4 Recommended products
@@ -167,10 +179,10 @@ export default function ProductDetailPage({ params }: PageProps) {
                         prev === 0 ? product.images.length - 1 : prev - 1
                       )
                     }
-                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-gray-800 shadow-md flex items-center justify-center transition-all cursor-pointer"
+                    className="group absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-gray-800 shadow-md flex items-center justify-center cursor-pointer btn-interactive"
                     aria-label="Previous image"
                   >
-                    <ChevronLeft className="w-5 h-5" />
+                    <ChevronLeft className="w-5 h-5 icon-arrow-left" />
                   </button>
                   <button
                     onClick={() =>
@@ -178,10 +190,10 @@ export default function ProductDetailPage({ params }: PageProps) {
                         (prev + 1) % product.images.length
                       )
                     }
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-gray-800 shadow-md flex items-center justify-center transition-all cursor-pointer"
+                    className="group absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-gray-800 shadow-md flex items-center justify-center cursor-pointer btn-interactive"
                     aria-label="Next image"
                   >
-                    <ChevronRight className="w-5 h-5" />
+                    <ChevronRight className="w-5 h-5 icon-arrow-right" />
                   </button>
                 </>
               )}
@@ -193,7 +205,7 @@ export default function ProductDetailPage({ params }: PageProps) {
                 <button
                   key={idx}
                   onClick={() => setActiveImageIndex(idx)}
-                  className={`relative w-20 h-20 rounded-xl overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${activeImageIndex === idx
+                  className={`relative w-20 h-20 rounded-xl overflow-hidden shrink-0 border-2 cursor-pointer btn-qty ${activeImageIndex === idx
                     ? "border-amber-600 ring-2 ring-amber-500/30 scale-105"
                     : "border-amber-200/60 opacity-70 hover:opacity-100"
                     }`}
@@ -284,7 +296,7 @@ export default function ProductDetailPage({ params }: PageProps) {
                             });
                             if (matched) setSelectedVariant(matched);
                           }}
-                          className={`py-3 px-4 rounded-xl border text-center font-bold text-sm transition-all cursor-pointer ${isSelected
+                          className={`py-3 px-4 rounded-xl border text-center font-bold text-sm cursor-pointer btn-interactive ${isSelected
                             ? "border-amber-600 bg-amber-600 text-white shadow-md shadow-amber-600/20"
                             : "border-amber-200 bg-white hover:bg-amber-50 text-gray-800"
                             }`}
@@ -320,7 +332,7 @@ export default function ProductDetailPage({ params }: PageProps) {
                             });
                             if (matched) setSelectedVariant(matched);
                           }}
-                          className={`py-3 px-4 rounded-xl border text-center font-bold text-sm transition-all cursor-pointer ${isSelected
+                          className={`py-3 px-4 rounded-xl border text-center font-bold text-sm cursor-pointer btn-interactive ${isSelected
                             ? "border-amber-600 bg-amber-600 text-white shadow-md shadow-amber-600/20"
                             : "border-amber-200 bg-white hover:bg-amber-50 text-gray-800"
                             }`}
@@ -345,7 +357,7 @@ export default function ProductDetailPage({ params }: PageProps) {
                         key={v.id}
                         type="button"
                         onClick={() => setSelectedVariant(v)}
-                        className={`py-3 px-4 rounded-xl border text-center font-bold text-sm transition-all cursor-pointer ${isSelected
+                        className={`py-3 px-4 rounded-xl border text-center font-bold text-sm cursor-pointer btn-interactive ${isSelected
                           ? "border-amber-600 bg-amber-600 text-white shadow-md shadow-amber-600/20"
                           : "border-amber-200 bg-white hover:bg-amber-50 text-gray-800"
                           }`}
@@ -365,21 +377,24 @@ export default function ProductDetailPage({ params }: PageProps) {
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => (q > 0 ? q - 1 : 0))}
-                  className="w-8 h-8 rounded-full flex items-center justify-center text-gray-800 hover:bg-gray-100 transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-gray-800 hover:bg-gray-100 cursor-pointer btn-qty"
                   aria-label="Decrease quantity"
                 >
-                  <Minus className="w-4 h-4" />
+                  <Minus className="w-4 h-4 icon-qty-minus" />
                 </button>
-                <span className="w-10 text-center text-sm font-extrabold text-[#29150B] font-mono">
+                <span
+                  key={quantity}
+                  className="w-10 text-center text-sm font-extrabold text-[#29150B] font-mono qty-value-pop"
+                >
                   {quantity}
                 </span>
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => q + 1)}
-                  className="w-8 h-8 rounded-full flex items-center justify-center text-gray-800 hover:bg-gray-100 transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-gray-800 hover:bg-gray-100 cursor-pointer btn-qty"
                   aria-label="Increase quantity"
                 >
-                  <Plus className="w-4 h-4" />
+                  <Plus className="w-4 h-4 icon-qty-plus" />
                 </button>
               </div>
 
@@ -387,9 +402,11 @@ export default function ProductDetailPage({ params }: PageProps) {
               <button
                 type="button"
                 onClick={handleAddToCart}
-                className="flex-1 h-12 rounded-full bg-gray-200 hover:bg-black text-gray-900 hover:text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer active:scale-98"
+                className={`flex-1 h-12 rounded-full bg-gray-200 hover:bg-black text-gray-900 hover:text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-xs cursor-pointer btn-interactive ${
+                  cartBounce ? "btn-clicked" : ""
+                }`}
               >
-                <ShoppingCart className="w-4 h-4" />
+                <ShoppingCart className={`w-4 h-4 ${cartBounce ? "icon-cart-bounce" : ""}`} />
                 <span>Add to Cart</span>
               </button>
             </div>
@@ -708,7 +725,7 @@ export default function ProductDetailPage({ params }: PageProps) {
 
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-md transition-colors cursor-pointer"
+                  className="px-6 py-2.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-md cursor-pointer btn-interactive"
                 >
                   Submit Review
                 </button>

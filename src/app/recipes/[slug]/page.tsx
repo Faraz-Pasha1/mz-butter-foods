@@ -172,7 +172,7 @@ export default async function RecipeDetailPage({ params }: RecipePageProps) {
                       </span>
                       <Link
                         href={`/products/${featuredProduct.slug || featuredProduct.id}`}
-                        className="text-xs font-bold text-amber-900 bg-amber-200/70 hover:bg-amber-300 px-3 py-1 rounded-full transition-colors flex items-center gap-1"
+                        className="text-xs font-bold text-amber-900 bg-amber-200/70 hover:bg-amber-300 px-3 py-1 rounded-full flex items-center gap-1 btn-interactive"
                       >
                         <ShoppingBag className="w-3 h-3" />
                         <span>View Product</span>
@@ -300,9 +300,9 @@ export default async function RecipeDetailPage({ params }: RecipePageProps) {
                 href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="shrink-0 py-3 px-6 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs flex items-center gap-2 shadow-lg shadow-emerald-600/30 transition-transform active:scale-95 cursor-pointer"
+                className="shrink-0 py-3 px-6 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs flex items-center gap-2 shadow-lg shadow-emerald-600/30 cursor-pointer btn-interactive"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4 icon-social-hover" />
                 <span>Order via WhatsApp ({siteConfig.phone})</span>
               </a>
             </div>
@@ -322,10 +322,10 @@ export default async function RecipeDetailPage({ params }: RecipePageProps) {
             </div>
             <Link
               href="/recipes"
-              className="text-xs font-bold text-amber-700 hover:underline flex items-center gap-1"
+              className="text-xs font-bold text-amber-700 hover:underline flex items-center gap-1 group"
             >
               <span>View All Recipes</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5 icon-arrow-right" />
             </Link>
           </div>
 

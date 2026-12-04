@@ -90,7 +90,7 @@ function ProductsContent() {
                     key={cat.value}
                     type="button"
                     onClick={() => setSelectedCategory(cat.value)}
-                    className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${isSelected
+                    className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold cursor-pointer btn-interactive ${isSelected
                       ? "bg-amber-600 text-white shadow-md shadow-amber-600/20"
                       : "bg-amber-50/70 text-amber-900/80 hover:bg-amber-100"
                       }`}
@@ -145,7 +145,7 @@ function ProductsContent() {
                   setSelectedCategory("all");
                   setSearchQuery("");
                 }}
-                className="text-amber-700 font-bold hover:underline cursor-pointer"
+                className="text-amber-700 font-bold hover:underline cursor-pointer btn-qty"
               >
                 Reset Filters
               </button>
@@ -165,7 +165,7 @@ function ProductsContent() {
                 setSelectedCategory("all");
                 setSearchQuery("");
               }}
-              className="px-5 py-2.5 rounded-full bg-amber-600 text-white font-bold text-xs"
+              className="px-5 py-2.5 rounded-full bg-amber-600 text-white font-bold text-xs cursor-pointer btn-interactive"
             >
               Show All Products
             </button>

@@ -197,10 +197,10 @@ export default function AboutPage() {
           <div className="mt-12 text-center">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-black text-sm shadow-lg shadow-amber-600/25 transition-all"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-black text-sm shadow-lg shadow-amber-600/25 btn-interactive"
             >
               <span>Partner With Us For Bulk Commercial Supply</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 icon-arrow-right" />
             </Link>
           </div>
         </div>

@@ -15,7 +15,8 @@ import {
   ExternalLink,
   ShieldCheck,
 } from "lucide-react";
-import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/SocialIcons";
+import { FacebookIcon, InstagramIcon } from "@/components/SocialIcons";
+import { StaggerGroup, StaggerItem } from "@/components/motion/DairyMotion";
 
 export const Footer: React.FC = () => {
   const [activePolicy, setActivePolicy] = useState<PolicyType>(null);
@@ -28,16 +29,19 @@ export const Footer: React.FC = () => {
       <footer className="bg-[#1C0E07] text-amber-50/90 pt-16 pb-12 border-t border-amber-900/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* 4 Footer Sections Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+          <StaggerGroup
+            staggerDelay={0.08}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8"
+          >
             {/* 1st Section: Logo & Brand Bio */}
-            <div className="space-y-4">
+            <StaggerItem className="space-y-4">
               <Link href="/" className="inline-flex items-center gap-3 group">
                 <div className="relative w-16 h-16 rounded-full overflow-hidden border-2 border-amber-500/50 bg-white p-1">
                   <Image
                     src="/images/logo.png"
                     alt={siteConfig.name}
                     fill
-                    className="object-contain p-0.5 group-hover:scale-105 transition-transform"
+                    className="object-contain p-0.5 group-hover:scale-105 transition-transform duration-300"
                     priority
                   />
                 </div>
@@ -57,10 +61,10 @@ export const Footer: React.FC = () => {
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>100% Natural Grass-Fed Dairy</span>
               </div> */}
-            </div>
+            </StaggerItem>
 
             {/* 2nd Section: Heading "Shop" (Product titles direct to product description page) */}
-            <div>
+            <StaggerItem>
               <h3 className="text-sm font-extrabold uppercase tracking-widest text-amber-400 mb-5 pb-1 border-b border-amber-800/40 inline-block">
                 Shop Our Dairy
               </h3>
@@ -69,10 +73,10 @@ export const Footer: React.FC = () => {
                   <li key={prod.id}>
                     <Link
                       href={`/products/${prod.slug || prod.id}`}
-                      className="text-amber-100/80 hover:text-amber-300 transition-colors flex items-center justify-between group"
+                      className="text-amber-100/80 hover:text-amber-300 transition-colors duration-200 flex items-center justify-between group"
                     >
-                      <span className="line-clamp-1">{prod.name}</span>
-                      <span className="text-[10px] text-amber-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="line-clamp-1 luxury-underline">{prod.name}</span>
+                      <span className="text-[10px] text-amber-500 opacity-0 group-hover:opacity-100 transition-opacity icon-arrow-right">
                         →
                       </span>
                     </Link>
@@ -81,17 +85,17 @@ export const Footer: React.FC = () => {
                 <li className="pt-2">
                   <Link
                     href="/products"
-                    className="text-amber-400 font-bold hover:text-amber-300 flex items-center gap-1 transition-colors"
+                    className="text-amber-400 font-bold hover:text-amber-300 inline-flex items-center gap-1 transition-colors duration-200 group"
                   >
-                    <span>View All Dairy Products</span>
-                    <ExternalLink className="w-3 h-3" />
+                    <span className="luxury-underline">View All Dairy Products</span>
+                    <ExternalLink className="w-3 h-3 icon-arrow-right" />
                   </Link>
                 </li>
               </ul>
-            </div>
+            </StaggerItem>
 
             {/* 3rd Section: Heading "Policies" (Terms & Condition, Shipping Policy, Return / Refund Policy) */}
-            <div>
+            <StaggerItem>
               <h3 className="text-sm font-extrabold uppercase tracking-widest text-amber-400 mb-5 pb-1 border-b border-amber-800/40 inline-block">
                 Our Policies
               </h3>
@@ -99,41 +103,41 @@ export const Footer: React.FC = () => {
                 <li>
                   <button
                     onClick={() => setActivePolicy("terms")}
-                    className="text-amber-100/80 hover:text-amber-300 transition-colors flex items-center gap-2 cursor-pointer text-left"
+                    className="text-amber-100/80 hover:text-amber-300 transition-colors duration-200 flex items-center gap-2 cursor-pointer text-left"
                   >
-                    <span>• Terms &amp; Conditions</span>
+                    <span className="luxury-underline">• Terms &amp; Conditions</span>
                   </button>
                 </li>
                 <li>
                   <button
                     onClick={() => setActivePolicy("shipping")}
-                    className="text-amber-100/80 hover:text-amber-300 transition-colors flex items-center gap-2 cursor-pointer text-left"
+                    className="text-amber-100/80 hover:text-amber-300 transition-colors duration-200 flex items-center gap-2 cursor-pointer text-left"
                   >
-                    <span>• Delivery &amp; Shipping Policy</span>
+                    <span className="luxury-underline">• Delivery &amp; Shipping Policy</span>
                   </button>
                 </li>
                 <li>
                   <button
                     onClick={() => setActivePolicy("returns")}
-                    className="text-amber-100/80 hover:text-amber-300 transition-colors flex items-center gap-2 cursor-pointer text-left"
+                    className="text-amber-100/80 hover:text-amber-300 transition-colors duration-200 flex items-center gap-2 cursor-pointer text-left"
                   >
-                    <span>• Return &amp; Refund Policy</span>
+                    <span className="luxury-underline">• Return &amp; Refund Policy</span>
                   </button>
                 </li>
                 <li>
                   <button
                     onClick={() => setActivePolicy("privacy")}
-                    className="text-amber-100/80 hover:text-amber-300 transition-colors flex items-center gap-2 cursor-pointer text-left"
+                    className="text-amber-100/80 hover:text-amber-300 transition-colors duration-200 flex items-center gap-2 cursor-pointer text-left"
                   >
-                    <span>• Privacy Policy</span>
+                    <span className="luxury-underline">• Privacy Policy</span>
                   </button>
                 </li>
                 <li className="pt-2">
                   <div className="flex flex-wrap gap-x-4 gap-y-2 text-amber-200/90 pt-2 border-t border-amber-800/40">
-                    <Link href="/recipes" className="hover:text-amber-400 transition-colors">
+                    <Link href="/recipes" className="hover:text-amber-400 transition-colors luxury-underline">
                       • Recipes
                     </Link>
-                    <Link href="/careers" className="hover:text-amber-400 transition-colors">
+                    <Link href="/careers" className="hover:text-amber-400 transition-colors luxury-underline">
                       • Careers
                     </Link>
                     {/* <Link href="/about" className="hover:text-amber-400 transition-colors">
@@ -142,10 +146,10 @@ export const Footer: React.FC = () => {
                   </div>
                 </li>
               </ul>
-            </div>
+            </StaggerItem>
 
             {/* 4th Section: Socials, Contact #, Address #, Email address */}
-            <div className="space-y-4">
+            <StaggerItem className="space-y-4">
               <h3 className="text-sm font-extrabold uppercase tracking-widest text-amber-400 mb-5 pb-1 border-b border-amber-800/40 inline-block">
                 Follow &amp; Contact
               </h3>
@@ -156,29 +160,29 @@ export const Footer: React.FC = () => {
                   href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent("Hello MZ Butter & Foods! I would like to place an order or inquire about your products.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition-all border border-emerald-500/30"
+                  className="w-9 h-9 rounded-full bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white flex items-center justify-center border border-emerald-500/30 btn-interactive"
                   aria-label="Chat with MZ Butter & Foods on WhatsApp"
                   title="Chat with MZ Butter & Foods on WhatsApp"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <MessageCircle className="w-4 h-4 icon-social-hover" />
                 </a>
                 <a
                   href={siteConfig.socials.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white flex items-center justify-center transition-all border border-blue-500/30"
+                  className="w-9 h-9 rounded-full bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white flex items-center justify-center border border-blue-500/30 btn-interactive"
                   aria-label="Facebook"
                 >
-                  <FacebookIcon className="w-4 h-4" />
+                  <FacebookIcon className="w-4 h-4 icon-social-hover" />
                 </a>
                 <a
                   href={siteConfig.socials.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-pink-600/20 text-pink-400 hover:bg-pink-600 hover:text-white flex items-center justify-center transition-all border border-pink-500/30"
+                  className="w-9 h-9 rounded-full bg-pink-600/20 text-pink-400 hover:bg-pink-600 hover:text-white flex items-center justify-center border border-pink-500/30 btn-interactive"
                   aria-label="Instagram"
                 >
-                  <InstagramIcon className="w-4 h-4" />
+                  <InstagramIcon className="w-4 h-4 icon-social-hover" />
                 </a>
               </div>
 
@@ -190,7 +194,7 @@ export const Footer: React.FC = () => {
                     <strong className="text-white block">WhatsApp &amp; Call:</strong>
                     <a
                       href={`https://wa.me/${siteConfig.whatsappNumber}`}
-                      className="hover:text-amber-300"
+                      className="hover:text-amber-300 luxury-underline"
                     >
                       {siteConfig.phone}
                     </a>
@@ -202,7 +206,7 @@ export const Footer: React.FC = () => {
                     <strong className="text-white block">Email Address:</strong>
                     <a
                       href={`mailto:${siteConfig.email}`}
-                      className="hover:text-amber-300"
+                      className="hover:text-amber-300 luxury-underline"
                     >
                       {siteConfig.email}
                     </a>
@@ -220,8 +224,8 @@ export const Footer: React.FC = () => {
                   <span>{siteConfig.openingHours}</span>
                 </li>
               </ul>
-            </div>
-          </div>
+            </StaggerItem>
+          </StaggerGroup>
         </div>
       </footer>
 

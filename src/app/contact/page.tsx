@@ -91,9 +91,9 @@ export default function ContactPage() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600 text-white font-bold text-xs"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600 text-white font-bold text-xs btn-interactive"
                   >
-                    <MessageCircle className="w-4 h-4" />
+                    <MessageCircle className="w-4 h-4 icon-social-hover" />
                     <span>Chat on WhatsApp Instead</span>
                   </a>
                 </div>
@@ -188,13 +188,13 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-sm shadow-lg shadow-amber-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-sm shadow-lg shadow-amber-600/25 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 btn-interactive"
                 >
                   {loading ? (
                     <span>Submitting...</span>
                   ) : (
                     <>
-                      <Send className="w-4 h-4" />
+                      <Send className="w-4 h-4 icon-arrow-right" />
                       <span>Send Message to {siteConfig.email}</span>
                     </>
                   )}
@@ -225,7 +225,7 @@ export default function ContactPage() {
                 href={`https://wa.me/${siteConfig.whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 px-5 rounded-full bg-white text-emerald-800 hover:bg-emerald-50 font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-md"
+                className="w-full py-3 px-5 rounded-full bg-white text-emerald-800 hover:bg-emerald-50 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md btn-interactive"
               >
                 <span>Chat Now ({siteConfig.phone})</span>
               </a>

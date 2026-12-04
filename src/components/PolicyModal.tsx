@@ -53,10 +53,10 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ policyType, onClose })
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full hover:bg-gray-100 text-gray-500 transition-colors cursor-pointer"
+            className="p-2 rounded-full hover:bg-gray-100 text-gray-500 cursor-pointer btn-interactive"
             aria-label="Close modal"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5 icon-close-hover" />
           </button>
         </div>
 
@@ -69,7 +69,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ policyType, onClose })
         <div className="p-4 border-t border-amber-100 bg-amber-50/30 flex justify-end">
           <button
             onClick={onClose}
-            className="px-6 py-2 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition-colors cursor-pointer"
+            className="px-6 py-2 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs cursor-pointer btn-interactive"
           >
             I Understand &amp; Close
           </button>

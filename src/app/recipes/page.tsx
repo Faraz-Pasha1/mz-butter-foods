@@ -112,7 +112,7 @@ export default function RecipesPage() {
             </p>
             <button
               onClick={() => setSearchQuery("")}
-              className="px-5 py-2.5 rounded-full bg-amber-600 text-white font-bold text-xs cursor-pointer"
+              className="px-5 py-2.5 rounded-full bg-amber-600 text-white font-bold text-xs cursor-pointer btn-interactive"
             >
               Reset Search
             </button>
@@ -181,7 +181,7 @@ export default function RecipesPage() {
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 hover:text-amber-800 group/link"
                     >
                       <span>Cook Recipe</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />
+                      <ArrowRight className="w-3.5 h-3.5 icon-arrow-right" />
                     </Link>
                   </div>
                 </div>
@@ -210,9 +210,9 @@ export default function RecipesPage() {
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 py-4 px-8 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center gap-2 shadow-xl shadow-emerald-600/30 transition-all cursor-pointer hover:scale-105 active:scale-95"
+            className="shrink-0 py-4 px-8 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center gap-2 shadow-xl shadow-emerald-600/30 cursor-pointer btn-interactive"
           >
-            <MessageCircle className="w-5 h-5" />
+            <MessageCircle className="w-5 h-5 icon-social-hover" />
             <span>Chat on WhatsApp ({siteConfig.phone})</span>
           </a>
         </div>

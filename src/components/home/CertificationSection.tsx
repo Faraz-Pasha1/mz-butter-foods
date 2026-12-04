@@ -1,6 +1,11 @@
 
 import React from "react";
 import Image from "next/image";
+import {
+  MaskStaggerItem,
+  StaggerGroup,
+  TextReveal,
+} from "@/components/motion/DairyMotion";
 
 interface CertificateItem {
   id: string;
@@ -28,45 +33,51 @@ export const CertificationSection: React.FC = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Heading */}
-        <div className="text-center mb-10 sm:mb-12">
+        <TextReveal className="text-center mb-10 sm:mb-12">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 font-serif tracking-tight">
             Certifications
           </h2>
-        </div>
+        </TextReveal>
 
         {/* Two Certification Cards in One Line */}
-        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:gap-8 max-w-3xl mx-auto">
+        <StaggerGroup
+          staggerDelay={0.14}
+          className="grid grid-cols-2 gap-3 sm:gap-6 lg:gap-8 max-w-3xl mx-auto"
+        >
 
           {certificates.map((cert) => (
-            <div
-              key={cert.id}
-              className="
-                relative
-                aspect-square
-                bg-white
-                rounded-xl sm:rounded-3xl
-                border border-amber-200/80
-                shadow-md hover:shadow-xl
-                transition-all duration-300
-                p-2 sm:p-4
-                flex items-center justify-center
-                overflow-hidden
-              "
-            >
-              <div className="relative w-full h-full">
-                <Image
-                  src={cert.image}
-                  alt={cert.title}
-                  fill
-                  sizes="(max-width: 640px) 50vw, 400px"
-                  className="object-contain p-1 sm:p-2"
-                  unoptimized
-                />
+            <MaskStaggerItem key={cert.id}>
+              <div
+                className="
+                  group
+                  relative
+                  aspect-square
+                  bg-white
+                  rounded-xl sm:rounded-3xl
+                  border border-amber-200/80
+                  shadow-md hover:shadow-xl hover:border-amber-300
+                  hover:-translate-y-1
+                  transition-[transform,box-shadow,border-color] duration-400 ease-out
+                  p-2 sm:p-4
+                  flex items-center justify-center
+                  overflow-hidden
+                "
+              >
+                <div className="relative w-full h-full">
+                  <Image
+                    src={cert.image}
+                    alt={cert.title}
+                    fill
+                    sizes="(max-width: 640px) 50vw, 400px"
+                    className="object-contain p-1 sm:p-2 group-hover:scale-103 transition-transform duration-500 ease-out"
+                    unoptimized
+                  />
+                </div>
               </div>
-            </div>
+            </MaskStaggerItem>
           ))}
 
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );

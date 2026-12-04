@@ -134,9 +134,9 @@ export default function CareersPage() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="py-3 px-6 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-2 shadow-md cursor-pointer"
+                    className="py-3 px-6 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-2 shadow-md cursor-pointer btn-interactive"
                   >
-                    <MessageCircle className="w-4 h-4" />
+                    <MessageCircle className="w-4 h-4 icon-social-hover" />
                     <span>Notify HR on WhatsApp ({siteConfig.phone})</span>
                   </a>
                   <button
@@ -145,7 +145,7 @@ export default function CareersPage() {
                       setIsSubmitted(false);
                       setResumeFile(null);
                     }}
-                    className="py-3 px-5 rounded-full bg-white hover:bg-gray-100 text-gray-700 font-semibold text-xs border border-gray-300 cursor-pointer"
+                    className="py-3 px-5 rounded-full bg-white hover:bg-gray-100 text-gray-700 font-semibold text-xs border border-gray-300 cursor-pointer btn-interactive"
                   >
                     Submit Another Application
                   </button>
@@ -315,10 +315,10 @@ export default function CareersPage() {
                         <button
                           type="button"
                           onClick={() => setResumeFile(null)}
-                          className="p-1.5 text-gray-400 hover:text-red-600 rounded-lg hover:bg-red-50 transition-colors cursor-pointer"
+                          className="p-1.5 text-gray-400 hover:text-red-600 rounded-lg hover:bg-red-50 cursor-pointer btn-qty"
                           title="Remove file"
                         >
-                          <X className="w-4 h-4" />
+                          <X className="w-4 h-4 icon-close-hover" />
                         </button>
                       </div>
                     ) : (
@@ -356,13 +356,13 @@ export default function CareersPage() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-sm shadow-lg shadow-amber-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-sm shadow-lg shadow-amber-600/25 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 btn-interactive"
                   >
                     {isSubmitting ? (
                       <span>Uploading Resume...</span>
                     ) : (
                       <>
-                        <Send className="w-4 h-4" />
+                        <Send className="w-4 h-4 icon-arrow-right" />
                         <span>Submit Job Application</span>
                       </>
                     )}

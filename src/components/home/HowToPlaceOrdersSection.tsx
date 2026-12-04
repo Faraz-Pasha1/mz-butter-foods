@@ -92,9 +92,9 @@ export const HowToPlaceOrdersSection: React.FC = () => {
                 href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent("Hello Mz Butter & Foods! I would like to place an order.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 px-6 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition-all cursor-pointer"
+                className="w-full py-3.5 px-6 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 cursor-pointer btn-interactive"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4 icon-social-hover" />
                 <span>Open WhatsApp Chat Directly ({siteConfig.phone})</span>
               </a>
             </div>
@@ -153,7 +153,7 @@ export const HowToPlaceOrdersSection: React.FC = () => {
             <div className="mt-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-3">
               <Link
                 href="/products"
-                className="flex-1 py-3.5 px-5 rounded-full bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition-all text-center"
+                className="flex-1 py-3.5 px-5 rounded-full bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 text-center btn-interactive"
               >
                 <ShoppingCart className="w-4 h-4" />
                 <span>Shop Catalog Now</span>
@@ -161,10 +161,10 @@ export const HowToPlaceOrdersSection: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsCartOpen(true)}
-                className="py-3.5 px-5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm flex items-center justify-center gap-2 border border-white/20 transition-colors cursor-pointer"
+                className="py-3.5 px-5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm flex items-center justify-center gap-2 border border-white/20 cursor-pointer btn-interactive"
               >
                 <span>Open Cart</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 icon-arrow-right" />
               </button>
             </div>
           </div>

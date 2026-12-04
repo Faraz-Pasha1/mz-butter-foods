@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Product, ProductVariant } from "@/types";
 import { useCart } from "@/context/CartContext";
-import { ShoppingCart, Plus, Minus, Star, Eye } from "lucide-react";
+import { ShoppingCart, Star, Eye, Check } from "lucide-react";
 
 interface ProductCardProps {
   product: Product;
@@ -21,6 +21,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const [butterWeight, setButterWeight] = useState<"1kg" | "10kg">("1kg");
   const [quantity, setQuantity] = useState<number>(0);
   const [isHovered, setIsHovered] = useState<boolean>(false);
+  const [justAdded, setJustAdded] = useState<boolean>(false);
+  const addedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (addedTimerRef.current) clearTimeout(addedTimerRef.current);
+    };
+  }, []);
 
   const primaryImage = product.images[0] || "/images/logo.png";
   const hoverImage = product.images[1] || primaryImage;
@@ -42,11 +50,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     if (quantity === 0) {
       setQuantity(1);
     }
+    setJustAdded(true);
+    if (addedTimerRef.current) clearTimeout(addedTimerRef.current);
+    addedTimerRef.current = setTimeout(() => setJustAdded(false), 1400);
   };
 
   return (
     <div
-      className="group relative bg-white rounded-2xl border border-amber-100/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden hover:-translate-y-1"
+      className="group relative bg-white rounded-2xl border border-amber-100/80 shadow-sm hover:shadow-xl hover:border-amber-200 transition-[transform,box-shadow,border-color] duration-400 ease-out flex flex-col overflow-hidden hover:-translate-y-1.5"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -64,7 +75,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               alt={product.name}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              className="object-cover object-center group-hover:scale-108 transition-transform duration-700 ease-out"
               unoptimized
             />
           </div>
@@ -80,7 +91,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               alt={`${product.name} alternate view`}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover object-center scale-105"
+              className="object-cover object-center scale-100 group-hover:scale-106 transition-transform duration-700 ease-out"
               unoptimized
             />
           </div>
@@ -96,15 +107,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             onClick={handleAddToCart}
             title="Quick Add to Cart"
             aria-label="Quick Add to Cart"
-            className="w-10 h-10 rounded-full bg-gray-100 text-gray-800 hover:bg-black hover:text-white shadow-lg flex items-center justify-center transition-all duration-200 cursor-pointer"
+            className={`w-10 h-10 rounded-full bg-gray-100 text-gray-800 hover:bg-black hover:text-white shadow-lg flex items-center justify-center cursor-pointer btn-interactive ${
+              justAdded ? "btn-clicked" : ""
+            }`}
           >
-            <ShoppingCart className="w-4 h-4" />
+            <ShoppingCart className={`w-4 h-4 ${justAdded ? "icon-cart-bounce" : ""}`} />
           </button>
           <Link
             href={`/products/${product.slug || product.id}`}
             title="View Details"
             aria-label="View Details"
-            className="w-10 h-10 rounded-full bg-white/95 text-gray-700 hover:bg-black hover:text-white shadow-lg flex items-center justify-center transition-all duration-200"
+            className="w-10 h-10 rounded-full bg-white/95 text-gray-700 hover:bg-black hover:text-white shadow-lg flex items-center justify-center btn-interactive"
           >
             <Eye className="w-4 h-4" />
           </Link>
@@ -172,10 +185,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                             });
                             if (matched) setSelectedVariant(matched);
                           }}
-                          className={`text-[11px] sm:text-xs py-1.5 px-0.5 rounded-lg font-bold transition-all text-center cursor-pointer ${
+                          className={`text-[11px] sm:text-xs py-1.5 px-0.5 rounded-lg font-bold text-center cursor-pointer btn-qty ${
                             isSelected
-                              ? "bg-amber-600 text-white shadow-xs"
-                              : "text-amber-900/80 hover:bg-amber-100/80"
+                              ? "bg-amber-600 text-white shadow-xs scale-[1.02]"
+                              : "text-amber-900/80 hover:bg-amber-100/80 hover:text-amber-950"
                           }`}
                         >
                           {w}
@@ -207,10 +220,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                             });
                             if (matched) setSelectedVariant(matched);
                           }}
-                          className={`text-[11px] sm:text-xs py-1.5 px-1 rounded-lg font-bold transition-all text-center cursor-pointer whitespace-nowrap tracking-tight ${
+                          className={`text-[11px] sm:text-xs py-1.5 px-1 rounded-lg font-bold text-center cursor-pointer whitespace-nowrap tracking-tight btn-qty ${
                             isSelected
-                              ? "bg-amber-600 text-white shadow-xs"
-                              : "text-amber-900/80 hover:bg-amber-100/80"
+                              ? "bg-amber-600 text-white shadow-xs scale-[1.02]"
+                              : "text-amber-900/80 hover:bg-amber-100/80 hover:text-amber-950"
                           }`}
                         >
                           {t}
@@ -233,10 +246,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                       key={variant.id}
                       type="button"
                       onClick={() => setSelectedVariant(variant)}
-                      className={`text-[11px] sm:text-xs py-1.5 sm:py-2 px-1.5 rounded-lg font-bold transition-all text-center cursor-pointer ${
+                      className={`text-[11px] sm:text-xs py-1.5 sm:py-2 px-1.5 rounded-lg font-bold text-center cursor-pointer btn-qty ${
                         isSelected
-                          ? "bg-amber-600 text-white shadow-xs"
-                          : "text-amber-900/80 hover:bg-amber-100/80"
+                          ? "bg-amber-600 text-white shadow-xs scale-[1.02]"
+                          : "text-amber-900/80 hover:bg-amber-100/80 hover:text-amber-950"
                       }`}
                     >
                       <span>{variant.label}</span>
@@ -259,14 +272,27 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               <Minus className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
             </button> */}
 
-            {/* Middle: Add to Cart Button with Quantity indicator */}
+            {/* Middle: Add to Cart Button with confirmation feedback */}
             <button
               type="button"
               onClick={handleAddToCart}
-              className="group/btn flex-1 py-1.5 sm:py-2 px-1 sm:px-3 rounded-full bg-gray-200 hover:bg-black text-gray-900 hover:text-white font-bold text-[11px] sm:text-xs flex items-center justify-center gap-1 sm:gap-1.5 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer active:scale-98 min-w-0"
+              className={`group/btn flex-1 py-1.5 sm:py-2 px-1 sm:px-3 rounded-full font-bold text-[11px] sm:text-xs flex items-center justify-center gap-1 sm:gap-1.5 shadow-xs cursor-pointer min-w-0 btn-interactive ${
+                justAdded
+                  ? "bg-emerald-600 text-white shadow-emerald-600/25 btn-clicked"
+                  : "bg-gray-200 hover:bg-black text-gray-900 hover:text-white"
+              }`}
             >
-              <ShoppingCart className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
-              <span className="truncate">Add to Cart</span>
+              {justAdded ? (
+                <>
+                  <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 icon-cart-bounce" />
+                  <span className="truncate">Added to Cart</span>
+                </>
+              ) : (
+                <>
+                  <ShoppingCart className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 transition-transform duration-200 group-hover/btn:-translate-y-0.5" />
+                  <span className="truncate">Add to Cart</span>
+                </>
+              )}
               {/* <span className="bg-black/10 group-hover/btn:bg-white/20 text-inherit px-1 sm:px-1.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono shrink-0">
                 {quantity}
               </span> */}
