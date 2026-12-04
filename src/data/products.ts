@@ -20,9 +20,9 @@ export const products: Product[] = [
     originalPrice: 2250,
     variants: [
       { id: "premium-butter-1kg-unsalted", label: "1kg (Unsalted)", price: 1950, originalPrice: 2350 },
-      { id: "premium-butter-1kg-salted", label: "1kg (Salted)", price: 2150, originalPrice: 2450 },
-      { id: "premium-butter-10kg-unsalted", label: "10kg (Unsalted)", price: 19500, originalPrice: 22000 },
-      { id: "premium-butter-10kg-salted", label: "10kg (Salted)", price: 20500, originalPrice: 23000 },
+      { id: "premium-butter-1kg-salted", label: "1kg (Salted)", price: 2050, originalPrice: 2350 },
+      { id: "premium-butter-10kg-unsalted", label: "10kg (Unsalted)", price: 18500, originalPrice: 21000 },
+      { id: "premium-butter-10kg-salted", label: "10kg (Salted)", price: 19500, originalPrice: 22000 },
     ],
     rating: 0,
     reviewsCount: 0,
