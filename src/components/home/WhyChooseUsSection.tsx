@@ -101,10 +101,10 @@ export const WhyChooseUsSection: React.FC = () => {
                     alt={item.headline}
                     fill
                     sizes="(max-width: 768px) 50vw, 50vw"
-                    className={`object-cover transition-all duration-700 ease-out pointer-events-none ${
+                    className={`object-cover transition-opacity duration-500 ease-out pointer-events-none ${
                       isExpanded
-                        ? "opacity-85 scale-105"
-                        : "opacity-100 group-hover:opacity-85 group-hover:scale-106"
+                        ? "opacity-85"
+                        : "opacity-100 group-hover:opacity-85"
                     }`}
                     unoptimized
                   />

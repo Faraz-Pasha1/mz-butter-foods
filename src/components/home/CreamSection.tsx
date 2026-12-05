@@ -7,7 +7,6 @@ import { Check, ShoppingBag } from "lucide-react";
 import {
   FadeUp,
   MaskReveal,
-  ParallaxFrame,
   StaggerGroup,
   StaggerItem,
   TextReveal,
@@ -83,17 +82,15 @@ export const CreamSection: React.FC = () => {
 
           {/* a. Right Side: Image of butter */}
           <div className="lg:col-span-6 relative">
-            <MaskReveal className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-4/3 sm:aspect-square bg-amber-100 group">
-              <ParallaxFrame offset={10} className="relative w-full h-full">
-                <Image
-                  src="/images/butterbenefitssection.webp"
-                  alt="Mz butter"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover scale-106 group-hover:scale-110 transition-transform duration-1000 ease-out"
-                  unoptimized
-                />
-              </ParallaxFrame>
+            <MaskReveal className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-video bg-amber-100 group">
+              <Image
+                src="/images/butterbenefitssection.webp"
+                alt="Mz butter"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+                unoptimized
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
 
               {/* Floating Testimonial Tag */}

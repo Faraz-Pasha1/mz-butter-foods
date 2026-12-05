@@ -75,7 +75,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               alt={product.name}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover object-center group-hover:scale-108 transition-transform duration-700 ease-out"
+              className="object-cover object-center"
               unoptimized
             />
           </div>
@@ -91,7 +91,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               alt={`${product.name} alternate view`}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover object-center scale-100 group-hover:scale-106 transition-transform duration-700 ease-out"
+              className="object-cover object-center"
               unoptimized
             />
           </div>
@@ -107,19 +107,19 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             onClick={handleAddToCart}
             title="Quick Add to Cart"
             aria-label="Quick Add to Cart"
-            className={`w-10 h-10 rounded-full bg-gray-100 text-gray-800 hover:bg-black hover:text-white shadow-lg flex items-center justify-center cursor-pointer btn-interactive ${
+            className={`w-10 h-10 rounded-full bg-gray-100 text-gray-800 hover:bg-black hover:text-white shadow-lg flex items-center justify-center cursor-pointer product-btn-glow ${
               justAdded ? "btn-clicked" : ""
             }`}
           >
-            <ShoppingCart className={`w-4 h-4 ${justAdded ? "icon-cart-bounce" : ""}`} />
+            <ShoppingCart className={`w-4 h-4 product-icon-glow ${justAdded ? "icon-cart-bounce" : ""}`} />
           </button>
           <Link
             href={`/products/${product.slug || product.id}`}
             title="View Details"
             aria-label="View Details"
-            className="w-10 h-10 rounded-full bg-white/95 text-gray-700 hover:bg-black hover:text-white shadow-lg flex items-center justify-center btn-interactive"
+            className="w-10 h-10 rounded-full bg-white/95 text-gray-700 hover:bg-black hover:text-white shadow-lg flex items-center justify-center product-btn-glow"
           >
-            <Eye className="w-4 h-4" />
+            <Eye className="w-4 h-4 product-icon-glow" />
           </Link>
         </div>
 
@@ -185,9 +185,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                             });
                             if (matched) setSelectedVariant(matched);
                           }}
-                          className={`text-[11px] sm:text-xs py-1.5 px-0.5 rounded-lg font-bold text-center cursor-pointer btn-qty ${
+                          className={`text-[11px] sm:text-xs py-1.5 px-0.5 rounded-lg font-bold text-center cursor-pointer product-btn-glow ${
                             isSelected
-                              ? "bg-amber-600 text-white shadow-xs scale-[1.02]"
+                              ? "bg-amber-600 text-white shadow-xs"
                               : "text-amber-900/80 hover:bg-amber-100/80 hover:text-amber-950"
                           }`}
                         >
@@ -220,9 +220,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                             });
                             if (matched) setSelectedVariant(matched);
                           }}
-                          className={`text-[11px] sm:text-xs py-1.5 px-1 rounded-lg font-bold text-center cursor-pointer whitespace-nowrap tracking-tight btn-qty ${
+                          className={`text-[11px] sm:text-xs py-1.5 px-1 rounded-lg font-bold text-center cursor-pointer whitespace-nowrap tracking-tight product-btn-glow ${
                             isSelected
-                              ? "bg-amber-600 text-white shadow-xs scale-[1.02]"
+                              ? "bg-amber-600 text-white shadow-xs"
                               : "text-amber-900/80 hover:bg-amber-100/80 hover:text-amber-950"
                           }`}
                         >
@@ -246,9 +246,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                       key={variant.id}
                       type="button"
                       onClick={() => setSelectedVariant(variant)}
-                      className={`text-[11px] sm:text-xs py-1.5 sm:py-2 px-1.5 rounded-lg font-bold text-center cursor-pointer btn-qty ${
+                      className={`text-[11px] sm:text-xs py-1.5 sm:py-2 px-1.5 rounded-lg font-bold text-center cursor-pointer product-btn-glow ${
                         isSelected
-                          ? "bg-amber-600 text-white shadow-xs scale-[1.02]"
+                          ? "bg-amber-600 text-white shadow-xs"
                           : "text-amber-900/80 hover:bg-amber-100/80 hover:text-amber-950"
                       }`}
                     >
@@ -276,7 +276,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             <button
               type="button"
               onClick={handleAddToCart}
-              className={`group/btn flex-1 py-1.5 sm:py-2 px-1 sm:px-3 rounded-full font-bold text-[11px] sm:text-xs flex items-center justify-center gap-1 sm:gap-1.5 shadow-xs cursor-pointer min-w-0 btn-interactive ${
+              className={`group/btn flex-1 py-1.5 sm:py-2 px-1 sm:px-3 rounded-full font-bold text-[11px] sm:text-xs flex items-center justify-center gap-1 sm:gap-1.5 shadow-xs cursor-pointer min-w-0 product-btn-glow ${
                 justAdded
                   ? "bg-emerald-600 text-white shadow-emerald-600/25 btn-clicked"
                   : "bg-gray-200 hover:bg-black text-gray-900 hover:text-white"
@@ -284,12 +284,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             >
               {justAdded ? (
                 <>
-                  <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 icon-cart-bounce" />
+                  <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 icon-cart-bounce product-icon-glow" />
                   <span className="truncate">Added to Cart</span>
                 </>
               ) : (
                 <>
-                  <ShoppingCart className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 transition-transform duration-200 group-hover/btn:-translate-y-0.5" />
+                  <ShoppingCart className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 product-icon-glow" />
                   <span className="truncate">Add to Cart</span>
                 </>
               )}

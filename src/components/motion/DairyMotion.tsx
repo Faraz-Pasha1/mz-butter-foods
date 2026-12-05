@@ -19,22 +19,21 @@ export const LUXURY_EASE = [0.22, 1, 0.36, 1] as const;
 export const SOFT_EASE = [0.25, 0.1, 0.25, 1] as const;
 
 export const TIMING = {
-  micro: 0.28,
-  text: 0.85,
+  micro: 0.25,
+  text: 0.9,
   image: 1.05,
-  cinematic: 1.35,
+  cinematic: 1.3,
 } as const;
 
 export const SCROLL_DELAY = {
-  desktop: 0.18,
-  desktopMedia: 0.22,
-  mobile: 0.08,
+  desktop: 0.35,
+  desktopMedia: 0.4,
+  mobile: 0.18,
 } as const;
 
 export const VIEWPORT_ONCE = {
   once: true,
-  amount: 0.1,
-  margin: "0px 0px -48px 0px",
+  amount: "some" as const,
 } as const;
 
 /**
@@ -166,8 +165,8 @@ interface StaggerGroupProps {
 export const StaggerGroup: React.FC<StaggerGroupProps> = ({
   children,
   className,
-  staggerDelay = 0.12,
-  delayChildren = 0.2,
+  staggerDelay = 0.14,
+  delayChildren = 0.35,
 }) => {
   const prefersReduced = useReducedMotion();
   const isLight = useIsMobileOrReducedMotion();
@@ -252,24 +251,21 @@ export const MaskStaggerItem: React.FC<{
       variants={
         isLight
           ? {
-              hidden: { opacity: 0, y: 10, scale: 0.98 },
+              hidden: { opacity: 0, y: 10 },
               visible: {
                 opacity: 1,
                 y: 0,
-                scale: 1,
-                transition: { duration: 0.48, ease: LUXURY_EASE },
+                transition: { duration: 0.42, ease: LUXURY_EASE },
               },
             }
           : {
               hidden: {
-                opacity: 0.25,
-                clipPath: "inset(8% 0% 0% 0%)",
-                scale: 1.03,
+                opacity: 0,
+                y: 18,
               },
               visible: {
                 opacity: 1,
-                clipPath: "inset(0% 0% 0% 0%)",
-                scale: 1,
+                y: 0,
                 transition: { duration: TIMING.image, ease: LUXURY_EASE },
               },
             }
@@ -288,8 +284,8 @@ interface MaskRevealProps {
 }
 
 /**
- * Editorial image mask reveal with gentle settle scale.
- * Falls back to lightweight fade+scale on mobile / reduced motion.
+ * Editorial image reveal without scaling/cropping image edges.
+ * Falls back to lightweight fade on mobile / reduced motion.
  */
 export const MaskReveal: React.FC<MaskRevealProps> = ({
   children,
@@ -307,8 +303,8 @@ export const MaskReveal: React.FC<MaskRevealProps> = ({
   if (isLight) {
     return (
       <m.div
-        initial={{ opacity: 0, scale: 0.98 }}
-        whileInView={{ opacity: 1, scale: 1 }}
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={VIEWPORT_ONCE}
         transition={{ duration: 0.5, delay: finalDelay, ease: LUXURY_EASE }}
         className={className}
@@ -320,8 +316,8 @@ export const MaskReveal: React.FC<MaskRevealProps> = ({
 
   return (
     <m.div
-      initial={{ opacity: 0.3, clipPath: "inset(8% 0% 0% 0%)", scale: 1.04 }}
-      whileInView={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)", scale: 1 }}
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT_ONCE}
       transition={{
         duration: TIMING.image,

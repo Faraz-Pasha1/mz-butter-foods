@@ -75,14 +75,14 @@ export const SocialSubscribeSection: React.FC = () => {
                 </div>
 
                 {/* Facebook Banner Image */}
-                <div className="relative rounded-lg sm:rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-video bg-blue-50 border border-blue-100">
+                <div className="relative rounded-lg sm:rounded-2xl overflow-hidden aspect-square sm:aspect-[4/3] bg-blue-50 border border-blue-100">
 
                   <Image
                     src="/images/facebook.jpg"
                     alt="MZ Butter & Foods Facebook community"
                     fill
                     sizes="(max-width: 640px) 50vw, 400px"
-                    className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    className="object-cover"
                     unoptimized
                   />
 
@@ -150,14 +150,14 @@ export const SocialSubscribeSection: React.FC = () => {
                 </div>
 
                 {/* Instagram Banner Image */}
-                <div className="relative rounded-lg sm:rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-video bg-pink-50 border border-pink-100">
+                <div className="relative rounded-lg sm:rounded-2xl overflow-hidden aspect-square sm:aspect-[4/3] bg-pink-50 border border-pink-100">
 
                   <Image
                     src="/images/instagram.jpg"
                     alt="MZ Butter & Foods Instagram feed"
                     fill
                     sizes="(max-width: 640px) 50vw, 400px"
-                    className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    className="object-cover"
                     unoptimized
                   />
 

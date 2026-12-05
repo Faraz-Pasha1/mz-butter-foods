@@ -6,7 +6,6 @@ import { ShieldCheck, Award, HeartPulse, Sparkles } from "lucide-react";
 import {
   FadeUp,
   MaskReveal,
-  ParallaxFrame,
   StaggerGroup,
   StaggerItem,
   TextReveal,
@@ -58,19 +57,17 @@ export const ProductTestSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
           {/* Left Side: Featured Showcase Banner */}
           <div className="lg:col-span-5 relative flex flex-col">
-            <MaskReveal className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-amber-100 flex-1 min-h-[260px] sm:min-h-[360px] lg:min-h-full group">
-              <ParallaxFrame offset={10} className="relative w-full h-full min-h-[260px] sm:min-h-[360px] lg:min-h-full">
-                <Image
-                  src="/images/arwa whipping cream.jpg"
-                  alt="Mz Butter & foods mixed dairy products assortment"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 45vw"
-                  className="object-cover scale-106 group-hover:scale-110 transition-transform duration-1000 ease-out"
-                  unoptimized
-                />
-              </ParallaxFrame>
+            <MaskReveal className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-amber-100 flex-1 aspect-square lg:aspect-auto lg:min-h-full group">
+              <Image
+                src="/images/arwa whipping cream.jpg"
+                alt="Mz Butter & foods mixed dairy products assortment"
+                fill
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-cover"
+                unoptimized
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-              <FadeUp delay={0.2} className="absolute bottom-5 left-5 right-5 text-white pointer-events-none">
+              <FadeUp delay={0.1} className="absolute bottom-5 left-5 right-5 text-white pointer-events-none">
                 {/* <span className="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-widest text-amber-300 bg-black/50 px-2.5 py-1 rounded-full backdrop-blur-xs">
                   Pure Churned Goodness
                 </span> */}
@@ -94,13 +91,13 @@ export const ProductTestSection: React.FC = () => {
                     className="w-full bg-white p-3 sm:p-5 rounded-2xl sm:rounded-3xl border border-amber-200/80 shadow-xs hover:shadow-xl hover:border-amber-400 hover:-translate-y-1 transition-all duration-400 ease-out flex flex-col justify-between group cursor-pointer"
                   >
                     {/* Top: Card Image corresponding to Heading */}
-                    <div className="relative w-full aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden bg-amber-50 mb-3 border border-amber-100/70 shrink-0">
+                    <div className="relative w-full aspect-video rounded-xl sm:rounded-2xl overflow-hidden bg-amber-50 mb-3 border border-amber-100/70 shrink-0">
                       <Image
                         src={point.image}
                         alt={point.alt}
                         fill
                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 35vw, 25vw"
-                        className="object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
+                        className="object-cover"
                         unoptimized
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />

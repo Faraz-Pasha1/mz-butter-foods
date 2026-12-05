@@ -69,7 +69,7 @@ export const CertificationSection: React.FC = () => {
                     alt={cert.title}
                     fill
                     sizes="(max-width: 640px) 50vw, 400px"
-                    className="object-contain p-1 sm:p-2 group-hover:scale-103 transition-transform duration-500 ease-out"
+                    className="object-contain p-1 sm:p-2"
                     unoptimized
                   />
                 </div>

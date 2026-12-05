@@ -73,7 +73,7 @@ export const KeyCustomersSection: React.FC = () => {
                           alt={cust.name}
                           fill
                           sizes="160px"
-                          className="object-contain p-2 group-hover:scale-108 transition-transform duration-300"
+                          className="object-contain p-2"
                           unoptimized
                         />
                       </div>
